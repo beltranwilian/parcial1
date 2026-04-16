@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Administración de Recursos</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="contenedor-recursos">
+
+    
+    <div class="header">
+        <h2>ADMINISTRACION DE RECURSOS</h2>
+    </div>
+
+    
+    <div class="gestion">
+        <h3>CIERRE DE GESTION</h3>
+
+        <button onclick="cerrarGestion()">Cerrar Gestión</button>
+        <button onclick="cambiarGestion()">Cambiar Gestión</button>
+
+        <br><br>
+
+        <label>Año de Gestión:</label>
+        <input type="number" id="gestion" value="2023">
+    </div>
+
+   
+    <div class="menu-recursos">
+        <button onclick="accion('Importar / Exportar')">Importar/Exportar</button>
+        <button onclick="accion('Índices UFV')">Índices UFV</button>
+        <button onclick="accion('Seguridad del sistema')">Seguridad</button>
+        <button onclick="reindexar()">Re-indexar</button>
+        <button onclick="migrador()">Migrador (Ir a Oficina)</button>
+    </div>
+
+    
+    <div class="resultado" id="resultado">
+        <p>Seleccione una opción del sistema...</p>
+    </div>
+
+    
+    <div class="salir">
+        <button onclick="salir()">Salir</button>
+    </div>
+
+</div>
+
+<script>
+
+
+function cerrarGestion(){
+    let confirmacion = confirm("¿Es usted el único usuario del sistema?");
+    
+    if(confirmacion){
+        mostrar("✔ Gestión cerrada correctamente");
+    } else {
+        mostrar("⚠ Operación cancelada");
+    }
+}
+
+
+function cambiarGestion(){
+    let anio = document.getElementById("gestion").value;
+
+    if(anio === ""){
+        alert("Ingrese un año válido");
+        return;
+    }
+
+    mostrar("✔ Gestión cambiada al año " + anio);
+}
+
+
+function accion(tipo){
+    mostrar("✔ Ejecutando: " + tipo);
+}
+
+
+function reindexar(){
+    mostrar("⏳ Reindexando base de datos...");
+    
+    setTimeout(() => {
+        mostrar("✔ Reindexación completada");
+    }, 2000);
+}
+
+
+function migrador(){
+    let ir = confirm("¿Desea ir al módulo Oficina?");
+    
+    if(ir){
+        window.location.href = "../oficina/oficina.html";
+    }
+}
+
+
+function mostrar(mensaje){
+    document.getElementById("resultado").innerHTML = "<p>" + mensaje + "</p>";
+}
+
+
+function salir(){
+    window.location.href = "index.html";
+}
+
+</script>
+
+</body>
+</html>

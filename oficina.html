@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>OFICINA</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="contenedor-oficina">
+
+  
+    <div class="header">
+        <span>UNIDAD: 0252</span>
+        <h2>OFICINA</h2>
+    </div>
+
+    
+    <div class="formulario">
+        <label>Oficina:</label>
+        <input type="text" id="oficina" value="OFICINA PRINCIPAL" readonly>
+
+        <label>Estado:</label>
+        <input type="text" id="estado" value="ACTIVO" readonly>
+
+        <br><br>
+
+        <label>Responsable:</label>
+        <input type="text" id="responsable">
+
+        <label>Cargo:</label>
+        <input type="text" id="cargo">
+
+        <br><br>
+
+        <label>Observación:</label><br>
+        <textarea id="obs"></textarea>
+    </div>
+
+    
+    <div class="botones-lado">
+        <button onclick="nuevo()">Nuevo</button>
+        <button onclick="modificar()">Modificar</button>
+        <button onclick="activar()">Activar</button>
+        <button onclick="inactivar()">Inactivar</button>
+    </div>
+
+    
+    <table id="tabla">
+        <thead>
+            <tr>
+                <th>Cod.</th>
+                <th>Responsable</th>
+                <th>Cargo</th>
+                <th>Estado</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    
+    <div class="botones-inferior">
+        <button onclick="guardar()">Guardar</button>
+        <button onclick="limpiar()">Desechar</button>
+        <button onclick="salir()">Salir</button>
+    </div>
+
+</div>
+
+<script>
+
+let filaSeleccionada = null;
+let modoEdicion = false;
+
+
+function seleccionar(fila){
+    let filas = document.querySelectorAll("#tabla tbody tr");
+    filas.forEach(f => f.classList.remove("seleccionado"));
+
+    fila.classList.add("seleccionado");
+    filaSeleccionada = fila;
+}
+
+
+function nuevo(){
+    limpiar();
+    modoEdicion = false;
+}
+
+
+function modificar(){
+    if(!filaSeleccionada){
+        alert("Seleccione una fila");
+        return;
+    }
+
+    document.getElementById("responsable").value = filaSeleccionada.cells[1].innerText;
+    document.getElementById("cargo").value = filaSeleccionada.cells[2].innerText;
+    document.getElementById("estado").value = filaSeleccionada.cells[3].innerText;
+
+    modoEdicion = true;
+}
+
+
+function activar(){
+    if(!filaSeleccionada){
+        alert("Seleccione una fila");
+        return;
+    }
+
+    filaSeleccionada.cells[3].innerText = "ACTIVO";
+    filaSeleccionada.cells[3].className = "activo";
+}
+
+
+function inactivar(){
+    if(!filaSeleccionada){
+        alert("Seleccione una fila");
+        return;
+    }
+
+    filaSeleccionada.cells[3].innerText = "INACTIVO";
+    filaSeleccionada.cells[3].className = "inactivo";
+}
+
+
+function guardar(){
+    let responsable = document.getElementById("responsable").value;
+    let cargo = document.getElementById("cargo").value;
+    let estado = document.getElementById("estado").value;
+
+    if(responsable === "" || cargo === ""){
+        alert("Complete los datos");
+        return;
+    }
+
+    let tabla = document.querySelector("#tabla tbody");
+
+    if(modoEdicion && filaSeleccionada){
+        filaSeleccionada.cells[1].innerText = responsable;
+        filaSeleccionada.cells[2].innerText = cargo;
+        filaSeleccionada.cells[3].innerText = estado;
+    } else {
+        let fila = tabla.insertRow();
+
+        fila.onclick = function(){ seleccionar(fila); };
+
+        fila.insertCell(0).innerText = tabla.rows.length;
+        fila.insertCell(1).innerText = responsable;
+        fila.insertCell(2).innerText = cargo;
+
+        let celdaEstado = fila.insertCell(3);
+        celdaEstado.innerText = "ACTIVO";
+        celdaEstado.className = "activo";
+    }
+
+    limpiar();
+}
+
+
+function limpiar(){
+    document.getElementById("responsable").value = "";
+    document.getElementById("cargo").value = "";
+    document.getElementById("obs").value = "";
+    document.getElementById("estado").value = "ACTIVO";
+
+    filaSeleccionada = null;
+
+    let filas = document.querySelectorAll("#tabla tbody tr");
+    filas.forEach(f => f.classList.remove("seleccionado"));
+}
+
+
+function salir(){
+    window.location.href = "index.html";
+}
+
+</script>
+
+</body>
+</html>
